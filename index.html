@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weather Prediction Dashboard</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Leaflet Map -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="background"></div>
+
+    <!-- Loader -->
+    <div id="loader">
+        <div class="spinner"></div>
+        <h2>Loading Weather...</h2>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- Header -->
+        <header>
+
+            <h1>
+                <i class="fa-solid fa-cloud-sun"></i>
+                Weather Prediction
+            </h1>
+
+            <div class="header-buttons">
+
+                <button id="locationBtn">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                </button>
+
+                <button id="voiceBtn">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+
+                <button id="refreshBtn">
+                    <i class="fa-solid fa-rotate"></i>
+                </button>
+
+                <button id="themeBtn">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- Search -->
+        <section class="search-section">
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Search City...">
+
+                <button id="searchBtn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+            </div>
+
+            <div class="quick-city">
+
+                <button class="city">Chennai</button>
+                <button class="city">Mumbai</button>
+                <button class="city">Delhi</button>
+                <button class="city">London</button>
+                <button class="city">Tokyo</button>
+
+            </div>
+
+        </section>
+
+        <!-- Current Weather -->
+        <section class="current-weather glass">
+
+            <div class="left">
+
+                <h2 id="cityName">
+                    Chennai
+                </h2>
+
+                <h4 id="country">
+                    India
+                </h4>
+
+                <p id="date">
+                    Monday
+                </p>
+
+                <p id="time">
+                    10:00 AM
+                </p>
+
+            </div>
+
+            <div class="center">
+
+                <img
+                    id="weatherIcon"
+                    src="https://openweathermap.org/img/wn/01d@2x.png"
+                    alt="Weather">
+
+                <h2 id="temperature">
+                    30°C
+                </h2>
+
+                <p id="condition">
+                    Sunny
+                </p>
+
+            </div>
+
+            <div class="right">
+
+                <div class="info">
+                    <span>Feels Like</span>
+                    <h3 id="feelsLike">32°C</h3>
+                </div>
+
+                <div class="info">
+                    <span>Humidity</span>
+                    <h3 id="humidity">65%</h3>
+                </div>
+
+                <div class="info">
+                    <span>Wind</span>
+                    <h3 id="wind">10 km/h</h3>
+                </div>
+
+                <div class="info">
+                    <span>Pressure</span>
+                    <h3 id="pressure">1012 hPa</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Weather Details -->
+        <section class="details-grid">
+
+            <div class="card">
+                <i class="fa-solid fa-eye"></i>
+                <h3>Visibility</h3>
+                <p id="visibility">10 km</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-sun"></i>
+                <h3>UV Index</h3>
+                <p id="uv">3</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-cloud"></i>
+                <h3>Clouds</h3>
+                <p id="clouds">40%</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-temperature-low"></i>
+                <h3>Dew Point</h3>
+                <p id="dew">20°C</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-sunrise"></i>
+                <h3>Sunrise</h3>
+                <p id="sunrise">05:50 AM</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-sunset"></i>
+                <h3>Sunset</h3>
+                <p id="sunset">06:30 PM</p>
+            </div>
+
+        </section>
+
+        <!-- Hourly Forecast -->
+        <section class="glass">
+
+            <h2>24 Hour Forecast</h2>
+
+            <div id="hourlyForecast" class="hourly-container">
+
+            </div>
+
+        </section>
+
+        <!-- 7 Day Forecast -->
+        <section class="glass">
+
+            <h2>7 Day Forecast</h2>
+
+            <div id="forecast" class="forecast-grid">
+
+            </div>
+
+        </section>
+
+        <!-- Charts -->
+        <section class="glass">
+
+            <h2>Weather Analytics</h2>
+
+            <div class="chart-container">
+
+                <canvas id="tempChart"></canvas>
+
+            </div>
+
+            <div class="chart-container">
+
+                <canvas id="humidityChart"></canvas>
+
+            </div>
+
+            <div class="chart-container">
+
+                <canvas id="windChart"></canvas>
+
+            </div>
+
+        </section>
+
+        <!-- Map -->
+        <section class="glass">
+
+            <h2>Location Map</h2>
+
+            <div id="map"></div>
+
+        </section>
+
+        <!-- Actions -->
+        <section class="action-buttons">
+
+            <button id="copyBtn">
+                <i class="fa-solid fa-copy"></i>
+                Copy
+            </button>
+
+            <button id="shareBtn">
+                <i class="fa-solid fa-share"></i>
+                Share
+            </button>
+
+            <button id="downloadBtn">
+                <i class="fa-solid fa-download"></i>
+                Download PDF
+            </button>
+
+        </section>
+
+        <!-- Footer -->
+        <footer>
+
+            <p>
+                Designed by Your Name
+            </p>
+
+            <p>
+                Powered by OpenWeatherMap API
+            </p>
+
+        </footer>
+
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Leaflet -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
